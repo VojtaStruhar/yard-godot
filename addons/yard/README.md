@@ -41,8 +41,10 @@ YARD builds on Godot's [resource system](https://docs.godotengine.org/en/4.5/tut
 
 ## Installation
 
-1. Copy the `addons/yard` folder into your project's `addons/` directory
-2. Enable the plugin in **Project > Project Settings > Plugins**
+1. Download the [latest release](https://github.com/elliotfontaine/yard-godot/releases/latest) and copy its `addons/yard` folder into your project's `addons/` directory.
+2. Enable the plugin in **Project > Project Settings > Plugins**.
+
+YARD checks for new releases when the editor starts. Click the version number at the top right of the Registry tab to see the release notes and install the update.
 
 ## Usage
 
