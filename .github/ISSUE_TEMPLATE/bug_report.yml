@@ -12,19 +12,29 @@ body:
       value: |
         - Write a descriptive issue title above.
         - Search [open](https://github.com/elliotfontaine/yard-godot/issues) and [closed](https://github.com/elliotfontaine/yard-godot/issues?q=is%3Aissue+is%3Aclosed) issues to ensure it has not already been reported.
-        - Make sure you are using the latest plugin version before reporting.
+        - **Check that the bug still happens in the [latest release](https://github.com/elliotfontaine/yard-godot/releases/latest): it may already be fixed!** Click the version number at the top right of the Registry tab to check for updates and install them.
+        - Already on the latest release? Look through the [commits on `main`](https://github.com/elliotfontaine/yard-godot/commits/main/) made since then: the fix may be waiting for the next release.
+        - Bug reports missing the required information may be closed.
 
-  - type: input
+  - type: textarea
+    id: tested-versions
     attributes:
-      label: Plugin version
-      placeholder: e.g. 1.2.0
+      label: Tested versions
+      description: |
+        - The plugin version is shown at the top right of the Registry tab. A version ending in `-dev` comes from the `main` branch: add the commit hash.
+        - If you can, also test the latest commit on `main`, and the previous release to tell whether the bug is a regression.
+      placeholder: |
+        - Reproducible in: 1.3.2, 1.4.0-dev [5c67ebc]
+        - Not reproducible in: 1.3.1
     validations:
       required: true
 
   - type: input
+    id: godot-version
     attributes:
       label: Godot version
-      placeholder: e.g. 4.3, 4.6
+      description: Click the version shown in the editor's bottom bar to copy it.
+      placeholder: e.g. 4.5.1.stable.official [f62fdbde1]
     validations:
       required: true
 
