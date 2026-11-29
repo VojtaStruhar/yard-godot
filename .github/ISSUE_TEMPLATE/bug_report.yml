@@ -5,6 +5,7 @@
 
 name: Bug report
 description: Report a bug in the YARD plugin
+labels: ["bug"]
 
 body:
   - type: markdown
