@@ -13,7 +13,7 @@ body:
         - Write a descriptive issue title above.
         - Search [open](https://github.com/elliotfontaine/yard-godot/issues) and [closed](https://github.com/elliotfontaine/yard-godot/issues?q=is%3Aissue+is%3Aclosed) issues to ensure it has not already been reported.
         - **Check that the bug still happens in the [latest release](https://github.com/elliotfontaine/yard-godot/releases/latest): it may already be fixed!** Click the version number at the top right of the Registry tab to check for updates and install them.
-        - Already on the latest release? Look through the [commits on `main`](https://github.com/elliotfontaine/yard-godot/commits/main/) made since then: the fix may be waiting for the next release.
+        - Already on the latest release? If you can, try the [`main` branch](https://github.com/elliotfontaine/yard-godot/archive/refs/heads/main.zip): the fix may be waiting for the next release.
         - Bug reports missing the required information may be closed.
 
   - type: textarea
