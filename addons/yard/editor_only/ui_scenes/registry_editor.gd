@@ -1008,8 +1008,28 @@ func _on_report_issue_button_pressed() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(PluginCFG)
 	var repo: String = cfg.get_value("plugin", "repository", "")
-	if repo:
-		OS.shell_open(repo + "/issues/new?template=bug_report.yml")
+	if not repo:
+		return
+
+	var tested_versions := "- Reproducible in: %s" % update_manager.get_current_version()
+	var url := repo + "/issues/new?template=bug_report.yml"
+	url += "&tested-versions=" + tested_versions.uri_encode()
+	url += "&godot-version=" + _get_godot_version_text().uri_encode()
+	OS.shell_open(url)
+
+
+## Returns the Godot version in the format the editor's bottom bar copies,
+## e.g. "4.5.1.stable.official [f62fdbde1]".
+func _get_godot_version_text() -> String:
+	var info: Dictionary = Engine.get_version_info()
+	var text := "%d.%d" % [info.major, info.minor]
+	if info.patch:
+		text += ".%d" % info.patch
+	text += ".%s.%s" % [info.status, info.build]
+	var commit_hash: String = info.hash
+	if commit_hash:
+		text += " [%s]" % commit_hash.left(9)
+	return text
 
 
 func _on_columns_menu_button_about_to_popup() -> void:
